@@ -2975,6 +2975,7 @@ extern "C" int mlx_quantized_matmul(
     mlx_optional_int group_size,
     mlx_optional_int bits,
     const char* mode,
+    const mlx_array global_scale /* may be null */,
     const mlx_stream s) {
   try {
     mlx_array_set_(
@@ -2991,6 +2992,9 @@ extern "C" int mlx_quantized_matmul(
             (bits.has_value ? std::make_optional<int>(bits.value)
                             : std::nullopt),
             std::string(mode),
+            (global_scale.ctx
+                 ? std::make_optional(mlx_array_get_(global_scale))
+                 : std::nullopt),
             mlx_stream_get_(s)));
   } catch (std::exception& e) {
     mlx_error(e.what());

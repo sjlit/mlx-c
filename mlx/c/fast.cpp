@@ -279,6 +279,8 @@ extern "C" int mlx_fast_gated_delta_update(
     const mlx_array beta_,
     const mlx_array initial_state /* may be null */,
     const mlx_array mask /* may be null */,
+    mlx_optional_int state_at,
+    bool intermediate_states,
     const mlx_stream s) {
   try {
     mlx_vector_array_set_(
@@ -294,6 +296,9 @@ extern "C" int mlx_fast_gated_delta_update(
                  : std::nullopt),
             (mask.ctx ? std::make_optional(mlx_array_get_(mask))
                       : std::nullopt),
+            (state_at.has_value ? std::make_optional<int>(state_at.value)
+                                : std::nullopt),
+            intermediate_states,
             mlx_stream_get_(s)));
   } catch (std::exception& e) {
     mlx_error(e.what());
